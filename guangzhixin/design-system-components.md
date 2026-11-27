@@ -157,6 +157,8 @@
 | `--gx-control-height` | `32px` |
 | `--gx-control-compact` | `26px` |
 | `--gx-header-height` | `80px` |
+| `--gx-header-banner-height` | `120px` |
+| `--gx-header-announcement-accent` | `#F8B666` |
 | `--gx-sidebar-width` | `240px` |
 | `--gx-content-max` | `1660px` |
 | `--gx-conversation-max` | `850px` |
