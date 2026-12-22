@@ -1,0 +1,12 @@
+[
+  {
+    "id": "personal",
+    "title": "个人日程",
+    "mark": "程",
+    "count": 2,
+    "rows": [
+      {"title": "12/22 09:00", "label": "会议", "details": "统一门户培训"},
+      {"title": "12/23 09:00", "label": "事件", "details": "系统管理员培训"}
+    ]
+  }
+]
