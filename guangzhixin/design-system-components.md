@@ -129,7 +129,9 @@
 | `--gx-danger-bg` | `#FFF1F2` |
 | `--gx-neutral-bg` | `#F4F6F8` |
 | `--gx-chart-bar-coral` | `#FF795B` |
+| `--gx-chart-orange` | `#FFAD56` |
 | `--gx-revenue-orange` | `#FF692B` |
+| `--gx-chat-message-bg` | `#F2F3F7` |
 | `--gx-status-padding-y` | `2px` |
 | `--gx-font-caption` | `12px` |
 | `--gx-font-body` | `14px` |

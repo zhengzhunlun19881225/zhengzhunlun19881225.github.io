@@ -1,0 +1,103 @@
+[
+  {
+    "id": "travel",
+    "title": "出差申请",
+    "mark": "差",
+    "count": 3,
+    "rows": [
+      {
+        "title": "12/12–12/14",
+        "details": "广州→深圳"
+      },
+      {
+        "title": "12/18–12/19",
+        "details": "广州→珠海",
+        "sample": true
+      },
+      {
+        "title": "12/26–12/27",
+        "details": "广州→佛山",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "personal",
+    "title": "个人日程",
+    "mark": "程",
+    "count": 5,
+    "rows": [
+      {
+        "title": "12/22 09:00",
+        "label": "会议",
+        "details": "统一门户培训"
+      },
+      {
+        "title": "12/23 09:00",
+        "label": "事件",
+        "details": "系统管理员培训"
+      },
+      {
+        "title": "12/24 10:00",
+        "label": "会议",
+        "details": "项目进度沟通",
+        "sample": true
+      },
+      {
+        "title": "12/25 14:30",
+        "label": "事件",
+        "details": "提交月度总结",
+        "sample": true
+      },
+      {
+        "title": "12/28 09:30",
+        "label": "会议",
+        "details": "部门工作例会",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "booking",
+    "title": "预定",
+    "mark": "订",
+    "count": 3,
+    "rows": [
+      {
+        "title": "12/12 08:20",
+        "details": "广州→深圳"
+      },
+      {
+        "title": "12/14 17:40",
+        "details": "深圳→广州",
+        "sample": true
+      },
+      {
+        "title": "12/18 09:30",
+        "details": "广州→珠海",
+        "sample": true
+      }
+    ]
+  },
+  {
+    "id": "expense",
+    "title": "发票/报销",
+    "mark": "票",
+    "count": 3,
+    "rows": [
+      {
+        "title": "¥311.59",
+        "details": "用车"
+      },
+      {
+        "title": "¥2153.23",
+        "details": "机票、酒店、火车"
+      },
+      {
+        "title": "¥168.00",
+        "details": "餐费",
+        "sample": true
+      }
+    ]
+  }
+]
