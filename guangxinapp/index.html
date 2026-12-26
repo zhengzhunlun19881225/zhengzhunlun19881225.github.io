@@ -73,6 +73,21 @@ async function connectWorker(){
     check();
   });
 }
+async function readAsset(id,type){
+  const critical=type==='text/javascript'||type==='text/css';
+  const url='./sealed/'+id+'.bin';
+  async function download(signal){
+    const response=await fetch(url,{signal,priority:critical?'high':'low'});
+    if(!response.ok)throw Error('资源加载失败');
+    return new Uint8Array(await response.arrayBuffer());
+  }
+  if(!critical)return download();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),15000);
+  try{return await download(controller.signal)}
+  catch{return download()}
+  finally{clearTimeout(timer)}
+}
 async function unlock(raw){
   button.disabled=true;
   message.textContent='';
@@ -100,9 +115,7 @@ async function unlock(raw){
       if(!port||event.source?.scriptURL!==navigator.serviceWorker.controller?.scriptURL)return;
       try {
         const [id,type,compressed]=manifest.files[name];
-        const response=await fetch('./sealed/'+id+'.bin');
-        if(!response.ok)throw Error('资源加载失败');
-        const data=await decrypt(key,new Uint8Array(await response.arrayBuffer()),name,compressed);
+        const data=await decrypt(key,await readAsset(id,type),name,compressed);
         port.postMessage({type,data},[data]);
       }catch{port.postMessage(null)}
     };
@@ -110,15 +123,23 @@ async function unlock(raw){
     const app=new DOMParser().parseFromString(manifest.index,'text/html');
     const entry=app.querySelector('script[type="module"]').getAttribute('src');
     const css=app.querySelector('link[rel="stylesheet"]');
+    // Keep the login screen visible until the entry module and styles are ready.
+    const root=document.createElement('div');
+    root.id='root';
+    document.body.append(root);
+    css.media='not all';
     const ready=new Promise((ok,fail)=>{css.onload=ok;css.onerror=fail});
     for(const link of app.querySelectorAll('link'))document.head.append(link);
-    await ready;
+    await Promise.all([import(entry),ready]);
     document.title=app.title;
     document.querySelector('style').remove();
-    document.body.innerHTML='<div id="root"></div>';
-    await import(entry);
+    button.closest('main').remove();
+    // Prioritize the dashboard and its icons over the large optional web font.
+    document.documentElement.style.setProperty('--font-app','"PingFang SC","Microsoft YaHei",sans-serif');
+    css.media='all';
+    setTimeout(()=>document.documentElement.style.removeProperty('--font-app'),5000);
   } catch {
-    if(!button.isConnected){
+    if(document.getElementById('root')){
       document.body.innerHTML='<main style="margin:20vh auto;text-align:center"><p>页面加载失败，请检查网络</p><button onclick="location.reload()">重新加载</button></main>';
     } else message.textContent='加载失败，请检查网络或使用系统浏览器';
   } finally {button.disabled=false;button.textContent='登录'}
